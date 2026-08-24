@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: rikkiepay-tracing
+
+langfuse:
+  public-key: ${LANGFUSE_PUBLIC_KEY}
+  secret-key: ${LANGFUSE_SECRET_KEY}
+  base-url: ${LANGFUSE_BASE_URL:https://cloud.langfuse.com}

@@ -1,0 +1,11 @@
+#!/bin/sh
+# Gradle wrapper launcher. If the wrapper JAR is present, Gradle uses it.
+# Otherwise use a locally installed Gradle executable.
+if [ -x "./gradle/wrapper/gradle-wrapper.jar" ]; then
+  exec java -jar "./gradle/wrapper/gradle-wrapper.jar" "$@"
+fi
+if command -v gradle >/dev/null 2>&1; then
+  exec gradle "$@"
+fi
+echo "Gradle Wrapper JAR is not bundled in this training archive. Install Gradle or let IntelliJ use its configured Gradle installation." >&2
+exit 1
